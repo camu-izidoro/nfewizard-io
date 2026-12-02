@@ -1,0 +1,18 @@
+version: 1
+mode: draft-pr            # dry-run | draft-pr | pr
+require_human_approval: true
+never_auto_merge: true
+allowed_paths:
+  - src/**
+denied_paths:
+  - .github/workflows/**
+  - src/resources/certs/**
+max_files_changed: 15
+# Official schema packages are copied verbatim and inflate the diff count
+max_diff_lines: 8000
+required_checks:
+  - unit-tests
+test_command: "npx tsc --noEmit -p tsconfig.esm.json && npx jest --passWithNoTests"
+reviewers:
+  fiscal: []
+  engineering: []
