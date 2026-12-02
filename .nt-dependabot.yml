@@ -1,0 +1,23 @@
+# Dependabot da Nota Técnica: política do repositório
+# O agente só altera os caminhos permitidos, nunca faz merge e abre PRs em rascunho.
+version: 1
+mode: draft-pr            # dry-run | draft-pr | pr
+require_human_approval: true
+never_auto_merge: true
+allowed_paths:
+  - src/**
+  - lib/**
+  - test/**
+  - tests/**
+  - schemas/**
+denied_paths:
+  - .github/workflows/**
+  - certs/**
+max_files_changed: 15
+max_diff_lines: 1000
+required_checks:
+  - unit-tests
+test_command: "npm test"
+reviewers:
+  fiscal: []
+  engineering: []
