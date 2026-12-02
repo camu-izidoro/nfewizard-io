@@ -4,6 +4,7 @@ require_human_approval: true
 never_auto_merge: true
 allowed_paths:
   - src/**
+  - tests/**
 denied_paths:
   - .github/workflows/**
   - src/resources/certs/**
