@@ -255,6 +255,13 @@ class NFCEAutorizacaoService extends BaseNFE implements NFCEAutorizacaoServiceIm
                         const cofins = mountCOFINS(det.imposto.COFINS.dadosCOFINS);
                         det.imposto.COFINS = cofins
                     }
+                    if (det.imposto.IBSCBS) {
+                        // Se houver lógica de montagem específica para IBSCBS, adicionar aqui.
+                        // Por enquanto, garantimos que o grupo seja mantido.
+                    }
+                    if (det.imposto.IS) {
+                        // Se houver lógica de montagem específica para IS, adicionar aqui.
+                    }
                     return {
                         $: {
                             nItem: index + 1,
