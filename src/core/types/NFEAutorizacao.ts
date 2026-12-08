@@ -147,6 +147,201 @@ export type InfNFe = {
 
 
 /**
+ * [TCompraGov]
+ * Compras governamentais
+ */
+export type TCompraGov = {
+    /**
+     * @param {1 | 2 | 3 | 4} tpEnteGov - Tipo de Ente Governamental
+     * 1=Federal; 2=Estadual; 3=Municipal; 4=Outros
+     */
+    tpEnteGov: 1 | 2 | 3 | 4;
+    /**
+     * @param {string} pRedutor - Percentual de redutor
+     */
+    pRedutor: string;
+    /**
+     * @param {1 | 2} tpOperGov - Tipo de Operação Governamental
+     * 1=Compra; 2=Outros
+     */
+    tpOperGov: 1 | 2;
+}
+
+/**
+ * [TIS]
+ * Imposto Seletivo por item
+ */
+export type TIS = {
+    /**
+     * @param {string} CSTIS - Código de Situação Tributária do IS
+     */
+    CSTIS: string;
+    /**
+     * @param {string} cClassTribIS - Código de Classificação Tributária do IS
+     */
+    cClassTribIS: string;
+    /**
+     * @param {string} vBCIS - Valor da Base de Cálculo do IS
+     */
+    vBCIS: string;
+    /**
+     * @param {string} pIS - Alíquota do IS (em percentual)
+     */
+    pIS: string;
+    /**
+     * @param {string} pISEspec - Alíquota do IS (em valor)
+     */
+    pISEspec?: string;
+    /**
+     * @param {string} uTrib - Unidade de medida tributável
+     */
+    uTrib: string;
+    /**
+     * @param {string} qTrib - Quantidade tributável
+     */
+    qTrib: string;
+    /**
+     * @param {string} vIS - Valor do IS
+     */
+    vIS: string;
+}
+
+/**
+ * [TTribNFe]
+ * Grupo de tributação do IBS e da CBS por item
+ */
+export type TTribNFe = {
+    /**
+     * @param {string} CST - Código de Situação Tributária
+     */
+    CST: string;
+    /**
+     * @param {string} cClassTrib - Código de Classificação Tributária
+     */
+    cClassTrib: string;
+    /**
+     * @param {TCIBS} gIBSCBS - Grupo de tributação do IBS e da CBS
+     */
+    gIBSCBS: TCIBS;
+}
+
+/**
+ * [TCIBS]
+ * Grupo de tributação do IBS e da CBS
+ */
+export type TCIBS = {
+    /**
+     * @param {string} vBC - Valor da Base de Cálculo
+     */
+    vBC: string;
+    /**
+     * @param {object} gIBSUF - Grupo de tributação do IBS para a UF
+     */
+    gIBSUF: {
+        pIBSUF: string;
+        gDif?: TDif;
+        gDevTrib?: TDevTrib;
+        gRed?: TRed;
+        vIBSUF: string;
+    };
+    /**
+     * @param {object} gIBSMun - Grupo de tributação do IBS para o Município
+     */
+    gIBSMun: {
+        pIBSMun: string;
+        gDif?: TDif;
+        gDevTrib?: TDevTrib;
+        gRed?: TRed;
+        vIBSMun: string;
+    };
+    /**
+     * @param {string} vIBS - Valor do IBS
+     */
+    vIBS: string;
+    /**
+     * @param {object} gCBS - Grupo de tributação da CBS
+     */
+    gCBS: {
+        pCBS: string;
+        gDif?: TDif;
+        gDevTrib?: TDevTrib;
+        gRed?: TRed;
+        vCBS: string;
+    };
+}
+
+/**
+ * [TDif]
+ * Grupo de diferimento
+ */
+export type TDif = {
+    /**
+     * @param {string} pDif - Percentual de diferimento
+     */
+    pDif: string;
+    /**
+     * @param {string} vDif - Valor do imposto diferido
+     */
+    vDif: string;
+}
+
+/**
+ * [TDevTrib]
+ * Grupo de devolução de tributos
+ */
+export type TDevTrib = {
+    /**
+     * @param {string} vDevTrib - Valor do tributo devolvido
+     */
+    vDevTrib: string;
+}
+
+/**
+ * [TRed]
+ * Grupo de redução de alíquota
+ */
+export type TRed = {
+    /**
+     * @param {string} pRedAliq - Percentual de redução de alíquota
+     */
+    pRedAliq: string;
+    /**
+     * @param {string} pAliqEfet - Alíquota efetiva
+     */
+    pAliqEfet: string;
+}
+
+/**
+ * [TISTot]
+ * Totalizador do Imposto Seletivo
+ */
+export type TISTot = {
+    /**
+     * @param {string} vIS - Valor total do IS
+     */
+    vIS: string;
+}
+
+/**
+ * [TIBSCBSMonoTot]
+ * Totalizador do IBS e da CBS
+ */
+export type TIBSCBSMonoTot = {
+    /**
+     * @param {string} vIBS - Valor total do IBS
+     */
+    vIBS: string;
+    /**
+     * @param {string} vCBS - Valor total da CBS
+     */
+    vCBS: string;
+    /**
+     * @param {string} vIBSCBS - Valor total do IBS e da CBS
+     */
+    vIBSCBS?: string;
+}
+
+/**
  * [Ide]
  * Informações de identificação da NF-e	
  * GRUPO B
@@ -1293,6 +1488,14 @@ export type Imposto = {
      * O motivo da devolução deverá ser informado pela empresa no campo de Informações Adicionais do Produto (tag:infAdProd).
      */
     impostoDevol?: impostoDevol;
+    /**
+     * @param {TTribNFe} IBSCBS - Grupo de tributação do IBS e da CBS por item
+     */
+    IBSCBS?: TTribNFe;
+    /**
+     * @param {TIS} IS - Grupo do Imposto Seletivo por item
+     */
+    IS?: TIS;
     /**
      * @param {number} vTotTrib - Valor aproximado total de tributos federais, estaduais e municipais.
      */
@@ -3807,6 +4010,18 @@ export type Total = {
      * @param {RetTrib} retTrib - Grupo Totais referentes ao ISSQN	
      */
     retTrib?: RetTrib;
+    /**
+     * @param {TISTot} ISTot - Totalizador do Imposto Seletivo
+     */
+    ISTot?: TISTot;
+    /**
+     * @param {TIBSCBSMonoTot} IBSCBSTot - Totalizador do IBS e da CBS
+     */
+    IBSCBSTot?: TIBSCBSMonoTot;
+    /**
+     * @param {string} vNFTot - Valor total da NF-e com IBS, CBS e IS "por fora"
+     */
+    vNFTot?: string;
 }
 export type ICMSTot = {
     /**
